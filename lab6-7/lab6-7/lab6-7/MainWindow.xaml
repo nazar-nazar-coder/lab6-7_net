@@ -1,0 +1,112 @@
+﻿<Window x:Class="lab6_7.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Інвентарна відомість складу"
+        Height="700" Width="1050"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Форма вводу -->
+            <RowDefinition Height="Auto"/>
+            <!-- CRUD-кнопки -->
+            <RowDefinition Height="3*"/>
+            <!-- Основний список -->
+            <RowDefinition Height="Auto"/>
+            <!-- LINQ-панель -->
+            <RowDefinition Height="2*"/>
+            <!-- Список результатів -->
+        </Grid.RowDefinitions>
+
+        <!-- ======================= 1. ФОРМА ВВОДУ ======================= -->
+        <GroupBox Header="Додавання продукції" Padding="10" Margin="0 0 0 10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Назва -->
+                <TextBlock Text="Назва:" VerticalAlignment="Center"/>
+                <TextBox x:Name="NameBox" Grid.Column="1" Margin="5"/>
+
+                <!-- Сорт -->
+                <TextBlock Text="Сорт:" Grid.Column="2" VerticalAlignment="Center"/>
+                <TextBox x:Name="GradeBox" Grid.Column="3" Margin="5"/>
+
+                <!-- Вартість -->
+                <TextBlock Text="Вартість:" Grid.Column="0" Margin="0 40 0 0" VerticalAlignment="Center"/>
+                <TextBox x:Name="PriceBox" Grid.Column="1" Margin="5 40 5 0"/>
+
+                <!-- Кількість -->
+                <TextBlock Text="Кількість:" Grid.Column="2" Margin="0 40 0 0" VerticalAlignment="Center"/>
+                <TextBox x:Name="QuantityBox" Grid.Column="3" Margin="5 40 5 0"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- ======================= 2. CRUD-КНОПКИ ======================= -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center" Margin="0 0 0 10">
+            <Button Content="Додати" Width="120" Height="35" Margin="5" Click="Add_Click"/>
+            <Button Content="Видалити" Width="120" Height="35" Margin="5" Click="Delete_Click"/>
+            <Button Content="Зберегти" Width="120" Height="35" Margin="5" Click="Save_Click"/>
+            <Button Content="Завантажити" Width="120" Height="35" Margin="5" Click="Load_Click"/>
+
+            <TextBlock Text="Кількість &lt;" Margin="20 0 0 0" VerticalAlignment="Center"/>
+            <TextBox x:Name="FilterBox" Width="80" Margin="5"/>
+            <Button Content="Фільтрувати" Width="120" Height="35" Margin="5" Click="Filter_Click"/>
+        </StackPanel>
+
+        <!-- ======================= 3. ОСНОВНИЙ СПИСОК ======================= -->
+        <GroupBox Header="Список продукції" Grid.Row="2" Padding="10" Margin="0 0 0 10">
+            <ListView x:Name="ProductList">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Назва" DisplayMemberBinding="{Binding Name}" Width="200"/>
+                        <GridViewColumn Header="Вартість" DisplayMemberBinding="{Binding Price}" Width="120"/>
+                        <GridViewColumn Header="Сорт" DisplayMemberBinding="{Binding Grade}" Width="100"/>
+                        <GridViewColumn Header="Кількість" DisplayMemberBinding="{Binding Quantity}" Width="100"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </GroupBox>
+
+        <!-- ======================= 4. LINQ-ПАНЕЛЬ ======================= -->
+        <GroupBox Header="LINQ Запити" Grid.Row="3" Padding="10" Margin="0 0 0 10">
+            <StackPanel Orientation="Vertical">
+
+                <StackPanel Orientation="Horizontal" Margin="0 5">
+                    <TextBlock Text="Пошук:" VerticalAlignment="Center" Width="80"/>
+                    <TextBox x:Name="SearchBox" Width="200" Margin="5"/>
+                    <Button Content="Знайти" Width="150" Margin="5" Click="Search_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 5">
+                    <Button Content="Унікальні сорти" Width="200" Margin="5" Click="UniqueGrades_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 5">
+                    <Button Content="3 найдешевші товари" Width="200" Margin="5" Click="CheapestThree_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 5">
+                    <Button Content="Середня вартість" Width="200" Margin="5" Click="AveragePrice_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0 5">
+                    <Button Content="Групувати за сортом" Width="200" Margin="5" Click="GroupByGrade_Click"/>
+                </StackPanel>
+
+            </StackPanel>
+        </GroupBox>
+
+        <!-- ======================= 5. РЕЗУЛЬТАТ LINQ ======================= -->
+        <GroupBox Header="Результат LINQ запиту" Grid.Row="4" Padding="10">
+            <ListView x:Name="FilterList"/>
+        </GroupBox>
+
+    </Grid>
+</Window>
